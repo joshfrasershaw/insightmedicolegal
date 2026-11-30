@@ -72,16 +72,16 @@ export const reportCopy:Record<string,ReportPageCopy>={
       "The possible effect of the condition on their work.",
       "Any relevant mental health risks."
     ],
-    "note": "The regulator, not the psychiatrist, makes the final decision."
+    "note": "The regulator, not the Psychiatrist, makes the final decision."
   },
   "glasgow": {
-    "intro": "Dr Qureshi is a consultant psychiatrist based in Glasgow. He prepares independent reports for legal and professional cases.",
+    "intro": "Dr Qureshi is a consultant Psychiatrist based in Glasgow. He prepares independent reports for legal and professional cases.",
     "points": [
       "Personal injury and trauma.",
       "Anxiety, depression and addiction.",
       "Workplace and professional regulation cases."
     ],
-    "note": "Contact him to ask about a case, fees and timing."
+    "note": "Contact Dr Qureshi to ask about a case, fees and timing."
   },
   "edinburgh": {
     "intro": "Dr Qureshi is based in Glasgow and also considers cases involving Edinburgh.",
@@ -90,6 +90,6 @@ export const reportCopy:Record<string,ReportPageCopy>={
       "Anxiety, depression and addiction.",
       "Workplace and professional regulation cases."
     ],
-    "note": "He does not have an Edinburgh office. Ask about assessment arrangements before instructing."
+    "note": "Dr Qureshi is able to conduct assessments at the offices of instructing parties, subject to prior arrangement."
   }
 };

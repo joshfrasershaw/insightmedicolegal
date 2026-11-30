@@ -3,10 +3,11 @@ import ArrowIcon from '../components/ArrowIcon.astro';
 import ContentPageLayout from '../layouts/ContentPageLayout.astro';
 ---
 <ContentPageLayout
-  title="Dr Yameen Qureshi | Insight Medicolegal"
-  description="Dr Yameen Qureshi is a consultant psychiatrist based in Glasgow."
-  heading="Dr Yameen Qureshi"
-  lead="Consultant psychiatrist, Glasgow."
+  title="Dr Qureshi | Insight Medicolegal"
+  description="Dr Qureshi is a consultant Psychiatrist based in Glasgow."
+  heading="Dr Qureshi"
+  contentClass="about-page"
+  lead="Consultant Psychiatrist, Glasgow."
 >
   <div class="about-feature">
     <div class="about-feature__copy">
@@ -31,3 +32,6 @@ import ContentPageLayout from '../layouts/ContentPageLayout.astro';
     <p>He prepares psychiatric reports for legal cases, insurers and professional regulators.</p>
   </div>
 </ContentPageLayout>
+<style is:global>
+  .content-page-hero:has(+ .content-page-main.about-page) h1 { font-size: clamp(40px, 5vw, 70px); }
+</style>

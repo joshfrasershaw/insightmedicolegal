@@ -6,7 +6,7 @@ export const site = {
   name: 'Insight Medicolegal',
   legalName: 'Insight Medicolegal Ltd',
   companyNumber: 'SC822243',
-  doctor: 'Dr Yameen Qureshi',
+  doctor: 'Dr Qureshi',
   gmc: '4771627',
   email: 'instructions@insightmedicolegal.co.uk',
   phone: '07739 587092',
@@ -32,5 +32,5 @@ export const expertise = [
   { title: 'Personality and adjustment disorders', slug: 'personality-adjustment-disorders', summary: 'Long-standing difficulties and responses to stressful events.' },
   { title: 'Personal injury and clinical negligence', slug: 'personal-injury-clinical-negligence', summary: 'Mental health problems following injury or medical treatment.' },
   { title: 'Employment and occupational matters', slug: 'employment-occupational-matters', summary: 'Mental health, workplace disputes and ability to work.' },
-  { title: 'Professional regulation', slug: 'professional-regulation', summary: 'Mental health evidence for professional regulators.' },
+  { title: 'Professional regulation', slug: 'professional-regulation', summary: 'Mental health assessments for professional regulators and defence solicitors.' },
 ] as const;
