@@ -43,13 +43,15 @@ npm run preview:cloudflare
 `npm run deploy` performs an Astro build followed by deployment. Only use it once you intend to deploy to the connected Cloudflare account.
 
 ## Release safeguards
-- This scaffold still only contains a homepage starter, contact starter and 404. It is NOT the completed site and should not replace the real production website yet.
-- All starter HTML pages default to `noindex,nofollow` unless `PUBLIC_SITE_READY=true` is deliberately set. This is not a substitute for restricting access; anyone with the workers.dev URL can still visit it.
-- Do not add the live custom domain or change DNS without the owner's explicit approval.
-- Before setting `PUBLIC_SITE_READY=true`, implement all 15 public content routes, legal pages, assets, and QA in [QA.md](QA.md).
+
+- Production domain: https://insightmedicolegal.co.uk.
+- Set `PUBLIC_SITE_READY=true` in **production build variables** in Workers Builds, not just runtime bindings. Leave it unset in preview builds.
+- Run `npm run build && npm run test:seo` with that same variable for production. CI tests both staging and production.
+- The build generates robots.txt and sitemap.xml; the latter lists public canonical routes and excludes the 404.
+- Preview HTML retains noindex. Production assets must not be publicly served on staging hostnames: restrict or disable the production workers.dev and preview URLs in Cloudflare as appropriate.
+- Configure a permanent www-to-apex redirect in Cloudflare preserving path and query; static _redirects handles documented historical paths.
+- Verify deployed robots.txt, sitemap.xml, HTML directives, HTTP headers, redirects and email delivery before final handover.
 - Do not commit secrets or sensitive medical records.
-- New `package-lock.json` must be generated and committed when Codex implements the full website.
-- Cloudflare Worker Git integration may deploy when `main` changes. Treat scaffold deployment as a test only, not a production launch.
 
 Current references:
 https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/
