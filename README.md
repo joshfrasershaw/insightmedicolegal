@@ -1,6 +1,6 @@
 # Insight Medicolegal
 
-**Status: Codex-ready starter, not a finished production site.**
+**Status: Production website.**
 
 This independent repository recreates the current Insight Medicolegal Webflow design as a lightweight Astro + TypeScript website hosted on **Cloudflare Workers with static assets**.
 
@@ -33,7 +33,7 @@ This project is statically generated. The committed [wrangler.jsonc](wrangler.js
 - Worker name: `insightmedicolegal`
 - Local Cloudflare test: `npm run preview:cloudflare`
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The starter is deliberately `noindex` until explicitly approved for release. Do not attach the live custom domain or change DNS without approval.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Production builds require `PUBLIC_SITE_READY=true`; preview builds must leave it unset. Run `npm run test:seo` after building.
 
 ## References
 - Webflow Designer: https://insightmedicolegal.design.webflow.com
