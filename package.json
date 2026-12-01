@@ -10,7 +10,8 @@
     "check": "astro check",
     "deploy": "npm run build && wrangler deploy",
     "preview:cloudflare": "npm run build && wrangler dev",
-    "test:compliance": "node scripts/compliance-smoke.mjs"
+    "test:compliance": "node scripts/compliance-smoke.mjs",
+    "test:seo": "node scripts/seo-smoke.mjs"
   },
   "dependencies": {
     "astro": "^7.4.4"

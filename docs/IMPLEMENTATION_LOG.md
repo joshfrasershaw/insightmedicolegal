@@ -56,3 +56,8 @@ Pending. For each significant change, record date, files changed, reason, actual
 - Added `scripts/mobile-layout-smoke.mjs` and a GitHub Actions step using a real headless Chrome viewport; captures five 390px mobile screenshots as workflow artifacts.
 - **Verification passed:** GitHub Actions run https://github.com/joshfrasershaw/insightmedicolegal/actions/runs/44749086872. Astro check, build and consent checks passed. Browser check passed **21 page-width combinations at 320px, 390px and 768px**, with no horizontal overflow, offscreen primary content or mis-stacked mobile credentials.
 - Inspected generated 390px screenshots for homepage, reports index, About, How it works and Contact. Arrow icons, responsive layout and main CTAs appear correctly aligned. Actual Cloudflare preview refresh is still dependent on deployment; GitHub source and CI are verified.
+
+
+## Production SEO — 1 December 2026
+- Added build-dependent robots.txt, generated sitemap, structured data, legacy redirects and SEO smoke checks for both staging and production. Preserved canonical implementation and approved visible content.
+- Production build requires PUBLIC_SITE_READY=true. CI and live deployment verification pending; no local build executed in the connector environment.

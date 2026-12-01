@@ -19,6 +19,12 @@ jobs:
         run: npm run check
       - name: Build static site
         run: npm run build
+      - name: Verify staging SEO safeguards
+        run: npm run test:seo
+      - name: Build and verify production SEO
+        env:
+          PUBLIC_SITE_READY: 'true'
+        run: npm run build && npm run test:seo
       - name: Check privacy and consent on built pages
         run: npm run test:compliance
       - name: Test mobile layouts in headless Chrome

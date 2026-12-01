@@ -9,7 +9,16 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
-const isReadyForLaunch = import.meta.env.PUBLIC_SITE_READY === 'true';
+import { site } from '../data/site';
+const isReadyForLaunch = import.meta.env.PUBLIC_SITE_READY === 'true' && !['/404', '/404/'].includes(Astro.url.pathname);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: site.legalName, url: Astro.site?.href, telephone: site.phoneHref.replace('tel:', ''), email: site.email, identifier: site.companyNumber },
+    { '@type': 'Person', '@id': new URL('/about#doctor', Astro.site).href, name: 'Dr Yameen Qureshi', jobTitle: 'Consultant Psychiatrist', url: new URL('/about', Astro.site).href, identifier: { '@type': 'PropertyValue', propertyID: 'GMC', value: site.gmc }, worksFor: { '@id': new URL('/#organization', Astro.site).href } },
+    { '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, name: site.name, url: Astro.site?.href, publisher: { '@id': new URL('/#organization', Astro.site).href } }
+  ]
+};
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -23,6 +32,7 @@ const isReadyForLaunch = import.meta.env.PUBLIC_SITE_READY === 'true';
     <link rel="stylesheet" href="https://fontlibrary.org//face/open-sauce-sans" />
     <title>{title}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
+    {isReadyForLaunch && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
