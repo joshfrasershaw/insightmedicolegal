@@ -8,7 +8,7 @@ export const site = {
   companyNumber: 'SC822243',
   doctor: 'Dr Qureshi',
   gmc: '4771627',
-  email: 'instructions@insightmedicolegal.co.uk',
+  email: 'yameenqureshi@protonmail.com',
   phone: '07739 587092',
   phoneHref: 'tel:+447739587092',
   registeredOffice:

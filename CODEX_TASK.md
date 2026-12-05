@@ -80,7 +80,7 @@ The older codebase joshfrasershaw/insight has additional legal and content route
 
 ## Existing verified contact and professional data
 Practice: Insight Medicolegal Ltd; registration SC822243; Dr Yameen Qureshi; GMC 4771627.
-Email: instructions@insightmedicolegal.co.uk
+Email: yameenqureshi@protonmail.com
 Phone: 07739 587092; telephone URI tel:+447739587092
 Registered office from existing codebase: Clyde Offices, 48 West George Street, 2nd Floor, Glasgow, G2 1BP.
 Correspondence address differs across references (older site: Centrum Business Park, 38 Queen Street, Glasgow, G1 3DX; Webflow also references PO Box 5639, Glasgow G77 9FL). DO NOT silently conflate or overwrite these. Use current validated contact data and report discrepancies for confirmation.

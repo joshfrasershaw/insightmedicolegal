@@ -24,7 +24,7 @@ Do not mark DONE without evidence. Update docs/IMPLEMENTATION_LOG.md after perfo
 - [ ] Header and footer links work, including /instructions (NOT /instruction).
 - [ ] All eight expertise index links resolve.
 - [ ] Every specialty page has a working instruction CTA.
-- [ ] Email opens instructions@insightmedicolegal.co.uk.
+- [ ] Email opens yameenqureshi@protonmail.com.
 - [ ] Telephone opens tel:+447739587092.
 - [ ] FAQ disclosure buttons work by mouse and keyboard.
 - [ ] Contact/legal address discrepancy checked and documented; no guessing.

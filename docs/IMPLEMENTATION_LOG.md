@@ -61,3 +61,6 @@ Pending. For each significant change, record date, files changed, reason, actual
 ## Production SEO — 1 December 2026
 - Added build-dependent robots.txt, generated sitemap, structured data, legacy redirects and SEO smoke checks for both staging and production. Preserved canonical implementation and approved visible content.
 - Production build requires PUBLIC_SITE_READY=true. CI and live deployment verification pending; no local build executed in the connector environment.
+
+## Enquiry email correction — 5 December 2026
+- At the site owner's request, replaced the public enquiry address with yameenqureshi@protonmail.com and centralised both hard-coded homepage mailto links on site.email. No DNS or email forwarding changes. Source and deployment checks remain separate; no test email sent.
