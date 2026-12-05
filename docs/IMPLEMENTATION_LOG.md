@@ -64,3 +64,8 @@ Pending. For each significant change, record date, files changed, reason, actual
 
 ## Enquiry email correction — 5 December 2026
 - At the site owner's request, replaced the public enquiry address with yameenqureshi@protonmail.com and centralised both hard-coded homepage mailto links on site.email. No DNS or email forwarding changes. Source and deployment checks remain separate; no test email sent.
+
+## Legacy URL migration — 5 December 2026
+- Audited all 30 URLs in the old React site's sitemap: six remain canonical and 24 changed. Added explicit 301s for all 24 changed URLs, retained the singular instruction alias, covered trailing slashes, and added older indexed HTML/CV URL aliases. Total 54 redirect rules.
+- Consolidated retired criminal, family and immigration report pages into the current reports index without reintroducing unapproved service claims. The old CV URL leads to the current About page rather than republishing a potentially outdated PDF.
+- Expanded SEO smoke checks for unique redirects, valid terminal destinations, legacy coverage and internal page links. Unknown paths retain the genuine custom 404. Live HTTP validation requires deployment and network access.

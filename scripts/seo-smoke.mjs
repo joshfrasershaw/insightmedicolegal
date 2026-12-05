@@ -44,4 +44,68 @@ for (const line of redirects.trim().split(/\r?\n/)) {
   assert.notEqual(from, to);
   assert.ok(htmlFiles.some(p => p === join('dist', to.slice(1), 'index.html') || p === join('dist', to.slice(1) + '.html')), 'Missing redirect target: ' + to);
 }
+// Prevent regressions for the legacy sitemap and older HTML links.
+const routeFiles = new Set(htmlFiles.map(file => {
+  const p = relative('dist', file).replaceAll('\\', '/');
+  return '/' + p.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '');
+}));
+const redirectMap = new Map();
+for (const line of redirects.trim().split(/\r?\n/)) {
+  const [from, to] = line.trim().split(/\s+/);
+  assert.ok(!redirectMap.has(from), 'Duplicate redirect: ' + from);
+  assert.ok(!routeFiles.has(from), 'Redirect shadows a current route: ' + from);
+  redirectMap.set(from, to);
+}
+for (const [from, to] of redirectMap) {
+  assert.ok(routeFiles.has(to) && to !== '/404', 'Invalid redirect target: ' + to);
+  assert.ok(!redirectMap.has(to), 'Redirect chain: ' + from);
+}
+const legacyPaths = [
+  "/instruction",
+  "/about-dr-yameen-qureshi",
+  "/instructing",
+  "/instructing/check-availability",
+  "/instructing/letter-of-instruction",
+  "/instructing/the-assessment",
+  "/instructing/reports",
+  "/locations",
+  "/locations/glasgow",
+  "/locations/edinburgh",
+  "/locations/scotland",
+  "/locations/remote-assessments",
+  "/expertise",
+  "/expertise/personal-injury",
+  "/expertise/ptsd-and-psychological-trauma",
+  "/expertise/anxiety-and-depression",
+  "/expertise/chronic-pain-and-somatisation",
+  "/expertise/alcohol-and-substance-misuse",
+  "/expertise/personality-disorders",
+  "/expertise/clinical-negligence",
+  "/expertise/fitness-to-practise",
+  "/expertise/employment-and-occupational-health",
+  "/expertise/criminal-law",
+  "/expertise/family-law",
+  "/expertise/immigration-and-asylum",
+  "/instructions.html",
+  "/contact.html",
+  "/index.html",
+  "/documents/CV.pdf"
+];
+for (const from of legacyPaths) {
+  assert.ok(redirectMap.has(from), 'Missing legacy redirect: ' + from);
+  if (!/\.[a-z]+$/i.test(from)) assert.equal(redirectMap.get(from + '/'), redirectMap.get(from), 'Missing slash alias: ' + from);
+}
+for (const file of htmlFiles) {
+  const p = relative('dist', file);
+  const html = read(p);
+  for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    const href = match[1].replaceAll('&amp;', '&');
+    if (!href.startsWith('/') && !href.startsWith(origin + '/')) continue;
+    const url = new URL(href, origin);
+    if (url.origin !== origin) continue;
+    const path = url.pathname.replace(/\/$/, '') || '/';
+    assert.ok(routeFiles.has(path) || files('dist').includes(join('dist', url.pathname.slice(1))), p + ': broken or noncanonical internal link ' + href);
+  }
+}
+console.log('Redirect and internal-link smoke passed: ' + redirectMap.size + ' permanent redirects.');
 console.log('SEO smoke passed: ' + htmlFiles.length + ' pages, ' + listed.length + ' sitemap URLs, production=' + ready);
